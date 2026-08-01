@@ -1,0 +1,16 @@
+Subsystem Component,Detumble / Safe Mode (W),Nominal Standby Mode (W),Payload EO Mode (W),Downlink Mode (W),Eclipse Mode (W),Voltage Rail (V)
+OBC (STM32F407),0.150,0.380,0.380,0.380,0.120,3.3V
+EPS Controller & Housekeeping,0.080,0.080,0.080,0.080,0.080,3.3V
+ADCS (IMU + Magnetorquers),0.450,0.200,0.400,0.200,0.100,3.3V / 5.0V
+COMM RX (UHF Beacon),0.250,0.250,0.250,0.250,0.250,3.3V
+COMM TX (1.0W RF Output),0.000,0.000,0.000,3.300,0.000,VBAT (6.4V)
+Payload Cameras & Compression,0.000,0.000,0.280,0.000,0.000,5.0V
+Battery Kapton Film Heater,0.000,0.000,0.000,0.000,0.350,VBAT (6.4V)
+TOTAL MODE POWER DRAW (W),0.930,0.910,1.390,4.210,0.900,-
+MODE DUTY CYCLE / ORBIT (MIN),-,44.5 min,5.0 min,10.0 min,35.1 min,94.62 min total
+ENERGY CONSUMED (W-MIN),-,40.50 W-min,6.95 W-min,42.10 W-min,31.59 W-min,121.14 W-min total
+ORBIT AVERAGE CONSUMPTION (W),-,-,-,-,-,1.280 W
+NET SOLAR GENERATION (W),-,-,-,-,-,2.350 W
+NET POWER MARGIN (%),-,-,-,-,-,45.53%
+BATTERY CAPACITY (Wh),-,-,-,-,-,15.36 Wh (LiFePO4 2S1P)
+ECLIPSE DEPTH OF DISCHARGE (%),-,-,-,-,-,3.69% (Limit < 20%)

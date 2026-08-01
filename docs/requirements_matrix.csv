@@ -1,0 +1,19 @@
+Requirement ID,Category,Statement,Parent ID,Verification Method,Verification Level,Success Criteria
+M-REQ-001,Mission,Capture multispectral optical images (RGB + NIR 750-900nm),Top Goal,"Demonstration, Test",Payload,NDVI derivation verified
+M-REQ-002,Mission,Ground Sample Distance (GSD) <= 35m at 500km altitude,M-REQ-001,Analysis,Payload,GSD = 32.4m calculated
+M-REQ-003,Mission,Operate in 500km SSO orbit with 10:30 AM LTDN,Top Goal,"Analysis, Demo",System,Sun-synchronous orbital track
+M-REQ-004,Mission,Operational lifetime >= 2.0 years in LEO,Top Goal,Analysis,System,"Deorbit < 5 years, DoD < 20%"
+M-REQ-005,Mission,"Hardware project cost <= $45,000 USD",Top Goal,Inspection,System,"BOM total $41,200"
+SYS-REQ-010,System,Total satellite launch mass <= 1.33 kg,M-REQ-004,"Inspection, Test",Satellite,Dry mass 1060g (20.3% margin)
+SYS-REQ-020,System,1U Form Factor (100x100x113.5 mm) per CDS Rev 14,M-REQ-004,"Inspection, Test",Structure,Deployer gauge fit check
+SYS-REQ-030,System,EPS net orbit-average power >= 2.20 W,M-REQ-001,"Analysis, Test",EPS,Net generation 2.35 W
+SYS-REQ-040,System,Battery Depth of Discharge (DoD) <= 20% in 35.1-min eclipse,M-REQ-004,"Analysis, Test",EPS / Battery,Calculated DoD 3.69%
+SYS-REQ-050,System,ADCS detumbling rates < 2 deg/s within 24 hours,M-REQ-001,"Analysis, Demo",ADCS,Helmholtz coil B-dot test
+SYS-REQ-060,System,Downlink RF link margin >= 6.0 dB at 10 deg elevation,M-REQ-001,"Analysis, Test",COMM,Link margin +10.12 dB
+SYS-REQ-070,System,Passive deorbit within 5.0 years after mission,M-REQ-004,Analysis,System,DAS software 3.2 yrs
+FUNC-OBC-101,Functional,FreeRTOS with hardware watchdog reset within 1.6s,SYS-REQ-040,"Demo, Test",OBC,GPIO reset pulse at 1.58s
+FUNC-EPS-201,Functional,Regulated 3.3V and 5.0V rails with overcurrent protection,SYS-REQ-030,Test,EPS,"Rail ripple < 20mV, OCP trip"
+FUNC-PAY-301,Functional,Dual 5MP CMOS modules (RGB + 750nm NIR filter),M-REQ-001,"Inspection, Test",Payload,Filter transmission > 92%
+FUNC-COM-401,Functional,437.5 MHz UHF transceiver @ 1.0W RF output,SYS-REQ-060,Test,COMM,Output power +30.1 dBm
+CONS-ENV-501,Constraint,Withstand TVAC temperatures -30C to +70C,SYS-REQ-020,Test,System,4 TVAC cycles passed
+CONS-ENV-502,Constraint,First natural frequency > 90 Hz,SYS-REQ-020,"Analysis, Test",Structure,Measured f1 = 142.5 Hz

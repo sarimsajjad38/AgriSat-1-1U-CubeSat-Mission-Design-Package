@@ -1,0 +1,23 @@
+Parameter Name,Symbol,Value,Unit,Formula / Source
+Transmitter RF Output Power,P_tx,+30.00,dBm,1.0 W EnduroSat UHF Transceiver Output
+TX Connector & Cable Loss,L_tx,-0.50,dB,Micro-coaxial impedance mismatch
+Transmitter Dipole Gain,G_tx,+2.15,dBi,Quarter-wave deployable steel dipole
+EIRP (Equivalent Radiated Power),EIRP,+31.65,dBm,P_tx - L_tx + G_tx
+Orbital Slant Range (10 deg elev),d,1680.4,km,Calculated for 500 km SSO orbit
+UHF Frequency,f,437.500,MHz,Amateur satellite band allocation
+Free Space Path Loss,L_fs,-149.78,dB,20*log10(d) + 20*log10(f) + 20*log10(4*pi/c)
+Atmospheric Loss,L_atm,-0.50,dB,ITU-R P.676 atmospheric model
+Ionospheric Loss,L_iono,-0.30,dB,Faraday rotation & TEC fluctuations
+Polarization Mismatch Loss,L_pol,-3.00,dB,Linear-to-Circular polarization mismatch
+Ground Station Pointing Loss,L_point,-0.50,dB,Ground station tracker offset (±2 deg)
+Total Path Propagation Loss,L_total,-154.08,dB,L_fs + L_atm + L_iono + L_pol + L_point
+Ground Station RX Yagi Gain,G_rx,+12.00,dBi,10-element UHF Yagi-Uda array
+RX LNA Cable Feed Loss,L_rx,-1.00,dB,LMR-400 coaxial feed line
+Total Received Signal Power,S_rx,-111.43,dBm,EIRP + L_total + G_rx - L_rx
+Ground Station Noise Temperature,T_sys,290.0,K,Standard thermal noise reference
+Receiver Noise Bandwidth,B,15000,Hz,9600 bps GFSK modulation channel BW
+Thermal Noise Floor,N_0,-132.22,dBm,10*log10(k*T*B) + 30 dBm
+Carrier-to-Noise Ratio,CNR,+20.79,dB,S_rx - N_0
+Achieved Eb/N0,Eb/N0_achieved,+22.72,dB,CNR + 10*log10(B / BitRate)
+Required Eb/N0 (BER 10^-5),Eb/N0_req,+12.60,dB,GFSK theoretical (9.6dB) + 3.0dB demod margin
+FINAL DOWNLINK LINK MARGIN,Margin,+10.12,dB,Eb/N0_achieved - Eb/N0_req (PASSED > +6.0dB)
