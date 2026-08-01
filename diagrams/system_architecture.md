@@ -1,7 +1,7 @@
 # AgriSat-1 System Architecture & Technical Diagrams
 
 **Document Identifier:** `AGRI1-SYS-DIA-001`  
-**Revision:** `1.0`  
+**Revision:** `1.1`  
 **Release Date:** `2026-08-02`  
 **Classification:** `Public / Academic Portfolio`  
 **Author:** Systems Engineering Intern, Space Systems Group  
@@ -12,35 +12,35 @@
 ## 1. Top-Level System Architecture Diagram
 
 ```mermaid
-graph TD
+flowchart TD
     subgraph Space_Segment ["Space Segment (AgriSat-1 1U CubeSat)"]
         subgraph EPS ["Electrical Power System (EPS)"]
-            SP["Spectrolab UTJ Solar Panels"] -->|Raw PV Power| MPPT["GomSpace P31u MPPT"]
-            MPPT -->|Charge Current| BATT["LiFePO4 2S1P Battery Pack (15.4Wh)"]
-            MPPT -->|3.3V / 5.0V / VBAT Rails| BUS["Power Distribution Bus"]
+            SP["Spectrolab UTJ Solar Panels"] -->|"Raw PV Power"| MPPT["GomSpace P31u MPPT"]
+            MPPT -->|"Charge Current"| BATT["LiFePO4 2S1P Battery Pack (15.4Wh)"]
+            MPPT -->|"3.3V / 5.0V / VBAT Rails"| BUS["Power Distribution Bus"]
         end
 
         subgraph OBC ["On-Board Computer (OBC)"]
             MCU["STM32F407 ARM Cortex-M4 (168MHz)"]
-            FLASH["32MB External NOR Flash"] <-->|SPI Bus| MCU
+            FLASH["32MB External NOR Flash"] <-->|"SPI Bus"| MCU
             RTC["Real-Time Clock / Timers"] <--> MCU
-            WDOG["Hardware Watchdog IC"] -->|Reset Line| MCU
+            WDOG["Hardware Watchdog IC"] -->|"Reset Line"| MCU
         end
 
         subgraph PAYLOAD ["Payload Subsystem"]
-            CAM1["5MP RGB CMOS Module"] -->|DVP Parallel Bus| MCU
-            CAM2["5MP NIR CMOS Module (750nm)"] -->|DVP Parallel Bus| MCU
+            CAM1["5MP RGB CMOS Module"] -->|"DVP Parallel Bus"| MCU
+            CAM2["5MP NIR CMOS Module (750nm)"] -->|"DVP Parallel Bus"| MCU
         end
 
         subgraph ADCS ["Attitude Control (ADCS)"]
-            IMU["MPU-9250 IMU (Gyro + Mag)"] -->|I2C Bus| MCU
-            SUN["Photodiode Sun Sensors"] -->|ADC Inputs| MCU
-            MCU -->|PWM Control| TORQUE["3-Axis Magnetorquer Rods"]
+            IMU["MPU-9250 IMU (Gyro + Mag)"] -->|"I2C Bus"| MCU
+            SUN["Photodiode Sun Sensors"] -->|"ADC Inputs"| MCU
+            MCU -->|"PWM Control"| TORQUE["3-Axis Magnetorquer Rods"]
         end
 
         subgraph COMM ["Communications (COMM)"]
-            TRX["EnduroSat UHF Transceiver (1W Output)"] <-->|UART (115200 baud)| MCU
-            TRX <-->|RF Signal (437.5 MHz)| DIPOLE["Deployable Steel Dipole Antenna"]
+            TRX["EnduroSat UHF Transceiver (1W Output)"] <-->|"UART 115200 baud"| MCU
+            TRX <-->|"RF Signal 437.5 MHz"| DIPOLE["Deployable Steel Dipole Antenna"]
         end
 
         BUS --> OBC
@@ -50,7 +50,7 @@ graph TD
     end
 
     subgraph Ground_Segment ["Ground Segment"]
-        GS_ANT["UHF Yagi-Uda Antenna Array"] <-->|RF Link (AX.25 9600bps)| DIPOLE
+        GS_ANT["UHF Yagi-Uda Antenna Array"] <-->|"RF Link AX.25 9600bps"| DIPOLE
         TNC["Terminal Node Controller (TNC)"] <--> GS_ANT
         GS_PC["Ground Station Control PC (SatNOGS / GPredict)"] <--> TNC
     end
